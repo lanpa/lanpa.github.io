@@ -1,0 +1,133 @@
+{{- /*
+  Interactive figure for the BB16S vs BB18 post.
+  Usage: {{< bbc "speed" >}} | "dumbbell" | "alt" | "map" | "cdf"
+         {{< bbc "assets" >}} at the top of the post loads the CSS/JS before any .bbc table.
+  Charts are drawn by /js/bb-compare.js from /js/bb-compare-data.js; styles in /css/bb-compare.css.
+  The CSS and scripts are emitted once per page, with the first figure.
+*/ -}}
+{{- $name := .Get 0 -}}
+{{- $zh := hasPrefix .Page.Language.Lang "zh" -}}
+{{- $t := dict
+  "stopped" "Stopped"
+  "cadence" "Cadence (BB16S sensor)"
+  "rangeAria" "Speed chart range"
+  "climb" "Steep climb"
+  "desc" "Descent"
+  "all" "Whole ride"
+  "speedCap" "Hover or focus the chart and use the arrow keys to read values. BB16S records every second and BB18 every 2 s. Cadence comes from the sensor paired to BB16S, which is independent of GPS."
+  "dumbTitle" "Same 1.73 km of road, measured up and down"
+  "climbing" "Climbing"
+  "descending" "Descending"
+  "dumbCap" "The axis starts at 1,580 m to make the gap visible. Descending, the two units agree within 0.4%. Climbing, BB16S comes up 119 m short."
+  "stravaMap" "Strava elevation map"
+  "altCap" "Altitude in metres as each unit recorded it, plus Strava's map elevation along BB18's track. Total ascent reported by each unit: BB16S 313 m, BB18 201 m."
+  "modeAria" "Map tracks"
+  "both" "Both units"
+  "up16" "BB16S: up vs down"
+  "up18" "BB18: up vs down"
+  "viewAria" "Map area"
+  "whole" "Whole route"
+  "lower" "Near the start"
+  "middle" "Mid climb"
+  "top" "Top hairpins"
+  "mapCap" "North is up. Coordinates are metres from the BB16S start point, with no map underneath. Zoomed views show each recorded fix as a dot. The short side loop near the top appears in both units, so it is a real change of route on the way down."
+  "cdfTitle" "How far each descent point sits from the same unit's climb track"
+  "cdfCap" "Cumulative share of descent points within a given distance of the climb track, on the shared road only, leaving out the first two minutes. A curve that rises faster means a more consistent unit."
+-}}
+{{- if $zh -}}
+{{- $t = dict
+  "stopped" "停車"
+  "cadence" "踏頻（BB16S 的感測器）"
+  "rangeAria" "速度圖的範圍"
+  "climb" "陡坡段"
+  "desc" "下坡"
+  "all" "全程"
+  "speedCap" "滑鼠移到圖上，或用 Tab 選取圖表後按左右方向鍵，可以讀取數值。BB16S 每秒記錄一次，BB18 每 2 秒一次。踏頻來自配對在 BB16S 上的感測器，和 GPS 無關。"
+  "dumbTitle" "同一段 1.73 km 的路，上坡、下坡各量一次"
+  "climbing" "上坡"
+  "descending" "下坡"
+  "dumbCap" "橫軸從 1,580 m 起算，讓差距看得出來。下坡時兩台相差不到 0.4%；上坡時 BB16S 少了 119 m。"
+  "stravaMap" "Strava 高度地圖"
+  "altCap" "各台碼表自己記錄的海拔（公尺），加上沿 BB18 軌跡取得的 Strava 地圖高度。兩台回報的總爬升：BB16S 313 m，BB18 201 m。"
+  "modeAria" "地圖軌跡"
+  "both" "兩台一起"
+  "up16" "BB16S：上坡 vs 下坡"
+  "up18" "BB18：上坡 vs 下坡"
+  "viewAria" "地圖範圍"
+  "whole" "全程"
+  "lower" "起點附近"
+  "middle" "爬坡中段"
+  "top" "山頂髮夾彎"
+  "mapCap" "上方為北。座標是相對 BB16S 起點的公尺數，底下沒有地圖。放大檢視時，每個記錄點都會畫成一個點。山頂附近的小繞圈兩台都有記到，所以是下坡時真的換了路線。"
+  "cdfTitle" "每個下坡點離同一台碼表的上坡軌跡有多遠"
+  "cdfCap" "只看共同路段、排除前兩分鐘，下坡點落在上坡軌跡某距離以內的累積比例。曲線爬升得越快，代表這台越穩定。"
+-}}
+{{- end -}}
+{{- if not (.Page.Store.Get "bbcAssets") -}}
+{{- .Page.Store.Set "bbcAssets" true }}
+<link rel="stylesheet" href="{{ "/css/bb-compare.css" | relURL }}">
+<script defer src="{{ "/js/bb-compare-data.js" | relURL }}"></script>
+<script defer src="{{ "/js/bb-compare.js" | relURL }}"></script>
+{{- end }}
+{{- if eq $name "assets" }}
+{{- else if eq $name "speed" }}
+<figure class="bbc bbc-figure" data-bbc="speed">
+  <div class="bbc-fig-top">
+    <div class="bbc-legend"><span class="bbc-key bbc-s1"><i></i>BB16S</span><span class="bbc-key bbc-s2"><i></i>BB18</span><span class="bbc-key bbc-s0"><i></i>{{ index $t "cadence" }}</span><span class="bbc-key"><i class="band"></i>{{ index $t "stopped" }}</span></div>
+    <div class="bbc-seg" role="group" aria-label="{{ index $t "rangeAria" }}">
+      <button type="button" data-range="climb" aria-pressed="true">{{ index $t "climb" }}</button>
+      <button type="button" data-range="desc" aria-pressed="false">{{ index $t "desc" }}</button>
+      <button type="button" data-range="all" aria-pressed="false">{{ index $t "all" }}</button>
+    </div>
+  </div>
+  <div class="bbc-chart"></div>
+  <figcaption class="bbc-caption">{{ index $t "speedCap" }}</figcaption>
+</figure>
+{{- else if eq $name "dumbbell" }}
+<figure class="bbc bbc-figure" data-bbc="dumbbell">
+  <div class="bbc-fig-top">
+    <div class="bbc-fig-title">{{ index $t "dumbTitle" }}</div>
+    <div class="bbc-legend"><span class="bbc-key bbc-ink"><i class="ring"></i>{{ index $t "climbing" }}</span><span class="bbc-key bbc-ink"><i class="dot"></i>{{ index $t "descending" }}</span></div>
+  </div>
+  <div class="bbc-chart"></div>
+  <figcaption class="bbc-caption">{{ index $t "dumbCap" }}</figcaption>
+</figure>
+{{- else if eq $name "alt" }}
+<figure class="bbc bbc-figure" data-bbc="alt">
+  <div class="bbc-fig-top">
+    <div class="bbc-legend"><span class="bbc-key bbc-s1"><i></i>BB16S</span><span class="bbc-key bbc-s2"><i></i>BB18</span><span class="bbc-key bbc-s0"><i></i>{{ index $t "stravaMap" }}</span><span class="bbc-key"><i class="band"></i>{{ index $t "stopped" }}</span></div>
+  </div>
+  <div class="bbc-chart"></div>
+  <figcaption class="bbc-caption">{{ index $t "altCap" }}</figcaption>
+</figure>
+{{- else if eq $name "map" }}
+<figure class="bbc bbc-figure" data-bbc="map">
+  <div class="bbc-fig-top bbc-controls">
+    <div class="bbc-seg" role="group" aria-label="{{ index $t "modeAria" }}">
+      <button type="button" data-mode="both" aria-pressed="true">{{ index $t "both" }}</button>
+      <button type="button" data-mode="up16" aria-pressed="false">{{ index $t "up16" }}</button>
+      <button type="button" data-mode="up18" aria-pressed="false">{{ index $t "up18" }}</button>
+    </div>
+    <div class="bbc-seg" role="group" aria-label="{{ index $t "viewAria" }}">
+      <button type="button" data-view="whole" aria-pressed="true">{{ index $t "whole" }}</button>
+      <button type="button" data-view="lower" aria-pressed="false">{{ index $t "lower" }}</button>
+      <button type="button" data-view="middle" aria-pressed="false">{{ index $t "middle" }}</button>
+      <button type="button" data-view="top" aria-pressed="false">{{ index $t "top" }}</button>
+    </div>
+  </div>
+  <div class="bbc-map-legend"></div>
+  <div class="bbc-chart"></div>
+  <figcaption class="bbc-caption">{{ index $t "mapCap" }}</figcaption>
+</figure>
+{{- else if eq $name "cdf" }}
+<figure class="bbc bbc-figure" data-bbc="cdf">
+  <div class="bbc-fig-top">
+    <div class="bbc-fig-title">{{ index $t "cdfTitle" }}</div>
+    <div class="bbc-legend"><span class="bbc-key bbc-s1"><i></i>BB16S</span><span class="bbc-key bbc-s2"><i></i>BB18</span></div>
+  </div>
+  <div class="bbc-chart"></div>
+  <figcaption class="bbc-caption">{{ index $t "cdfCap" }}</figcaption>
+</figure>
+{{- else }}
+{{- errorf "bbc shortcode: unknown figure %q in %s" $name .Position }}
+{{- end }}
