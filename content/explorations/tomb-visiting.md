@@ -36,13 +36,18 @@ image = '/images/exploration/xingfuzhuang/IMG_8608_watermarked.jpg'
 {{< figure src="/images/exploration/xingfuzhuang/IMG_8615_watermarked.jpg" caption="紀念碑背面" >}}
 {{< figure src="/images/exploration/xingfuzhuang/IMG_8617_watermarked.jpg" caption="簡介" >}}
 
-> 本碑約建於1929年，為紀念當時有心人士集資購地供萬華、古亭地區窮苦人家安葬之用，興福庄與大直庄兩地，喪葬之用地約有三十餘甲規模大。興築依據碑文記載，係提供臺北市民建塚使用，昭和四年在臺北州允準捐金購地後，得到北市諸多鄉紳商戶（辜顯榮、陳天來、林柏壽、許丙等）捐款，並限於臺北市，並由增用市戶建碑紀念，由倪希昶撰文記載其事。
+> 本碑約建於1929年，為紀念當時有心人士集資購地供萬華、古亭地區窮苦人家安葬之用，興福庄與大直庄兩地，喪葬之用地約有三十餘甲規模大。興築依據碑文記載，係提供臺北市民建塚使用，昭和四年在臺北州允準捐金購地後，得到北市諸多鄉紳商戶（辜顯榮、陳天來、林柏壽、許丙等）捐款，並限於臺北市，並由增用市戶〔按：應為「增田市尹」，即臺北市尹增田秀吉〕建碑紀念，由倪希昶撰文記載其事。
 
 ## 捐款清單
-    {{< figure src="/images/exploration/xingfuzhuang/IMG_8611_watermarked.jpg" caption="2000日圓" >}}
-    {{< figure src="/images/exploration/xingfuzhuang/IMG_8612_watermarked.jpg" caption="40日圓" >}}
-    {{< figure src="/images/exploration/xingfuzhuang/IMG_8613_watermarked.jpg" caption="20日圓" >}}
-    {{< figure src="/images/exploration/xingfuzhuang/IMG_8614_watermarked.jpg" caption="10日圓" >}}
+
+{{< figure src="/images/exploration/xingfuzhuang/IMG_8611_watermarked.jpg" caption="2000日圓" >}}
+{{< figure src="/images/exploration/xingfuzhuang/IMG_8611_enhanced_watermarked.jpg" alt="2000日圓捐款名單，灰階加強對比" caption="2000日圓，灰階加強對比（[看大圖](/images/exploration/xingfuzhuang/IMG_8611_enhanced_watermarked.jpg)）" >}}
+{{< figure src="/images/exploration/xingfuzhuang/IMG_8612_watermarked.jpg" caption="40日圓" >}}
+{{< figure src="/images/exploration/xingfuzhuang/IMG_8612_enhanced_watermarked.jpg" alt="40日圓捐款名單，灰階加強對比" caption="40日圓，灰階加強對比（[看大圖](/images/exploration/xingfuzhuang/IMG_8612_enhanced_watermarked.jpg)）" >}}
+{{< figure src="/images/exploration/xingfuzhuang/IMG_8613_watermarked.jpg" caption="20日圓" >}}
+{{< figure src="/images/exploration/xingfuzhuang/IMG_8613_enhanced_watermarked.jpg" alt="20日圓捐款名單，灰階加強對比" caption="20日圓，灰階加強對比（[看大圖](/images/exploration/xingfuzhuang/IMG_8613_enhanced_watermarked.jpg)）" >}}
+{{< figure src="/images/exploration/xingfuzhuang/IMG_8614_watermarked.jpg" caption="10日圓" >}}
+{{< figure src="/images/exploration/xingfuzhuang/IMG_8614_enhanced_watermarked.jpg" alt="10日圓捐款名單，灰階加強對比" caption="10日圓，灰階加強對比（[看大圖](/images/exploration/xingfuzhuang/IMG_8614_enhanced_watermarked.jpg)）" >}}
 
 
 ## 訪問總結
