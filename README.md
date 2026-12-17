@@ -42,3 +42,19 @@ This site uses the [PaperMod](https://github.com/adityatelange/hugo-PaperMod) th
 
 - `hugo.toml` - Production configuration (used for deployment)
 - `hugo.dev.toml` - Development configuration (for local testing)
+
+## Image privacy check
+
+Photos must not carry GPS location metadata. `scripts/check_image_gps.py` checks `static/` and `content/`;
+the deploy workflow runs it before building, so a photo with location data fails the build.
+To check before committing too, enable the pre-commit hook once per clone:
+
+```bash
+git config core.hooksPath .githooks
+```
+
+Remove location data while keeping colour profile and orientation:
+
+```bash
+exiftool -all= -tagsfromfile @ -icc_profile -orientation -overwrite_original path/to/photo.jpg
+```

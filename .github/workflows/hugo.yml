@@ -49,6 +49,9 @@ jobs:
           submodules: recursive
           fetch-depth: 0
       
+      - name: Check images for GPS location metadata
+        run: python3 scripts/check_image_gps.py
+
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v5

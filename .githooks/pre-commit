@@ -1,0 +1,4 @@
+#!/bin/sh
+# Refuse to commit images that contain GPS location metadata.
+# Enabled per clone with: git config core.hooksPath .githooks
+exec python3 scripts/check_image_gps.py --staged
