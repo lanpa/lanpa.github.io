@@ -4,7 +4,7 @@ title = 'Turning a Mini Weather Clock into a Claude Usage Monitor'
 description = 'An ESP-01S and a 0.96-inch OLED from a 20 RMB weather-clock kit now show my Claude 5-hour and weekly limits. It runs its own OAuth login, pins its TLS roots, and fits in 1 MB of flash. The hardest problems were the network and the power supply.'
 tags = ['projects', 'esp8266', 'hardware', 'oled', 'claude', 'oauth']
 image = '/images/projects/claude-usage-monitor.jpg'
-draft = true
+draft = false
 +++
 
 {{< figure src="/images/projects/claude-usage-monitor.jpg" caption="The finished monitor: 5-hour usage with its reset time (Taipei), weekly usage, and a small clock that also proves the device hasn't hung." >}}

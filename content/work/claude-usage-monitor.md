@@ -4,7 +4,7 @@ title = '把迷你天氣時鐘改成 Claude 用量顯示器'
 description = '用約人民幣 20 元的天氣時鐘套件裡的 ESP-01S 和 0.96 吋 OLED，顯示我的 Claude 5 小時與每週用量。裝置自己跑 OAuth 登入、釘選 TLS 根憑證，整個韌體塞進 1 MB flash。最難搞的問題出在網路和電源。'
 tags = ['projects', 'esp8266', 'hardware', 'oled', 'claude', 'oauth']
 image = '/images/projects/claude-usage-monitor.jpg'
-draft = true
+draft = false
 +++
 
 {{< figure src="/images/projects/claude-usage-monitor.jpg" caption="完成品：5 小時用量與重置時間（台北時間）、每週用量，角落的小時鐘同時證明裝置沒有當機。" >}}
