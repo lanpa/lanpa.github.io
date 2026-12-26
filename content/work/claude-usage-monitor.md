@@ -15,6 +15,8 @@ draft = false
 - **每週用量**：加上進度條
 - **現在時間**：小字，放在角落
 
+專案原始碼：[TJ-56-654-claude-usage on GitHub](https://github.com/lanpa/TJ-56-654-claude-usage)。
+
 本文的**「我們」指的是我和 Claude Code**（Anthropic 的命令列工具，也就是 Claude CLI）。焊接、接線和實機測試是我做的；韌體由 Claude Code 撰寫、編譯和測試。登入的細節也是它從自己的執行檔裡挖出來的，結果這反而是最可靠的資料來源。
 
 ## 硬體

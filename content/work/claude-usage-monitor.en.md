@@ -15,6 +15,8 @@ I use Claude a lot, and I kept running `/usage` in Claude Code to check how clos
 - **weekly usage** with a bar
 - the **current time**, small, in the corner
 
+Project source: [TJ-56-654-claude-usage on GitHub](https://github.com/lanpa/TJ-56-654-claude-usage).
+
 In this post, **"we" means me and Claude Code**, Anthropic's command-line tool (the Claude CLI). I did the soldering, the wiring and the hands-on tests; Claude Code wrote, built and tested the firmware. It also dug the login details out of its own binary, which turned out to be the most reliable source for them.
 
 ## The hardware
